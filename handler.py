@@ -221,11 +221,15 @@ def load_workflow(workflow_path):
         return json.load(file)
 
 
-def get_workflow_path(input_type, person_count):
-    """input_type과 person_count에 따라 적절한 워크플로우 파일 경로를 반환"""
+def get_workflow_path(input_type, person_count, quality="fast"):
+    """input_type과 person_count에 따라 적절한 워크플로우 파일 경로를 반환
+
+    quality (I2V single only): "fast" (default) = 720P model + lightx2v distill
+    LoRA at 8 steps; "full" = 720P model, 40 steps, real CFG, no LoRA (~6x GPU time).
+    """
     if input_type == "image":
         if person_count == "single":
-            return "/I2V_single.json"
+            return "/I2V_single.json" if quality == "full" else "/I2V_single_fast.json"
         else:  # multi
             return "/I2V_multi.json"
     else:  # video
@@ -292,10 +296,12 @@ def handler(job):
     input_type = job_input.get("input_type", "image")  # "image" 또는 "video"
     person_count = job_input.get("person_count", "single")  # "single" 또는 "multi"
 
-    logger.info(f"워크플로우 타입: {input_type}, 인물 수: {person_count}")
+    quality = job_input.get("quality", "fast")  # "fast" 또는 "full"
+
+    logger.info(f"워크플로우 타입: {input_type}, 인물 수: {person_count}, quality: {quality}")
 
     # 워크플로우 파일 경로 결정
-    workflow_path = get_workflow_path(input_type, person_count)
+    workflow_path = get_workflow_path(input_type, person_count, quality)
     logger.info(f"사용할 워크플로우: {workflow_path}")
 
     # 이미지/비디오 입력 처리
