@@ -1,4 +1,13 @@
-# InfiniteTalk for RunPod Serverless
+# InfiniteTalk for RunPod Serverless — full-quality fork
+
+> **Fork notice** (of [wlsdml1114/Infinitetalk_Runpod_hub](https://github.com/wlsdml1114/Infinitetalk_Runpod_hub)):
+> the I2V_single workflow runs **full quality** — Wan2.1 I2V 14B **720P** base model,
+> **40 steps / CFG 5 / audio CFG 4 / unipc**, no lightx2v step-distillation LoRA,
+> 1280×720 default output. Requires an **80 GB GPU** (A100/H100); expect renders to be
+> ~6–7× slower than the upstream 6-step build. Only `I2V_single.json` was converted:
+> **I2V_multi and both V2V workflows are non-functional** here (the 480P model and the
+> LoRA are no longer downloaded in the Dockerfile).
+
 [한국어 README 보기](README_kr.md)
 
 This project is a template designed to easily deploy and use [InfiniteTalk](https://github.com/Kijai/InfiniteTalk) in the RunPod Serverless environment.
